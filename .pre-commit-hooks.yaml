@@ -1,0 +1,13 @@
+- id: nagi-format
+  name: nagi-format
+  description: "A SQL formatter"
+  entry: nagi format
+  language: python
+  types: [sql]
+
+- id: nagi-lint
+  name: nagi-lint
+  description: "A SQL linter"
+  entry: nagi lint
+  language: python
+  types: [sql]
