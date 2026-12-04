@@ -1,10 +1,18 @@
 name: Release
 
+# Dispatched by hand or by the nagi SQL release workflow after a nagi-sql release on PyPI.
+# Stable versions get a GitHub release with notes and a README bump.
+# Pre-releases (alpha, beta, rc) only get a tag.
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "nagi SQL version tag to mirror, for example v0.1.0-alpha.1"
+        description: "nagi SQL version tag to mirror, for example v0.1.0 or v0.1.0-alpha.1"
         required: true
         type: string
 
