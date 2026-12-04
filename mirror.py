@@ -15,6 +15,7 @@ from packaging.version import Version
 
 PYPI_URL = "https://pypi.org/pypi/nagi-sql/json"
 PYPI_RELEASE_URL_BASE = "https://pypi.org/project/nagi-sql"
+NAGI_RELEASE_URL_BASE = "https://github.com/nagi-sql/nagi-sql/releases/tag"
 
 
 def main():
@@ -34,23 +35,27 @@ def main():
     published = fetch_published_versions()
     if version not in published:
         raise ValueError(f"nagi-sql {version} is not published on PyPI")
-    is_latest = version == max(published)
+    # Only stable versions get a GitHub release (with notes) and a README bump.
+    # Pre-releases (alpha, beta, rc) get a tag so that `rev` can pin them, nothing else.
+    is_stable = not version.is_prerelease
+    stable = {v for v in published if not v.is_prerelease}
+    is_latest = is_stable and version == max(stable)
     latest_option = "--latest" if is_latest else "--latest=false"
 
     tag_exists = ref_exists(f"refs/tags/{tag_name}")
-    has_release = release_exists(tag_name)
+    has_release = release_exists(tag_name) if is_stable else True
     if tag_exists and has_release:
         if is_latest:
             print(f"Marking existing release {tag_name} as latest.")
             subprocess.run(["gh", "release", "edit", tag_name, "--latest"], check=True)
         else:
-            print(f"Tag and release {tag_name} already exist. Skipping release.")
+            print(f"{tag_name} is already mirrored. Nothing to do.")
         return
 
     if tag_exists:
         print(f"Tag {tag_name} already exists. Skipping commit and tag creation.")
     else:
-        paths = update_version_in_files(version, tag_name)
+        paths = update_version_in_files(version, tag_name, is_stable)
 
         subprocess.run(["git", "add", *paths], check=True)
         if has_staged_changes():
@@ -62,6 +67,10 @@ def main():
         subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"], check=True)
         subprocess.run(["git", "push", "origin", f"refs/tags/{tag_name}"], check=True)
 
+    if not is_stable:
+        print(f"{tag_name} is a pre-release. Tagged without a GitHub release.")
+        return
+
     command = [
         "gh",
         "release",
@@ -71,15 +80,13 @@ def main():
         tag_name,
         "--notes",
         (
-            f"This nagi-pre-commit release matches nagi-sql "
-            f"[{version}]({PYPI_RELEASE_URL_BASE}/{version}/)."
+            f"This nagi-pre-commit release matches "
+            f"[nagi SQL {tag_name}]({NAGI_RELEASE_URL_BASE}/{tag_name})."
         ),
         "--generate-notes",
         "--verify-tag",
         latest_option,
     ]
-    if version.is_prerelease:
-        command.append("--prerelease")
     subprocess.run(command, check=True)
 
 
@@ -146,9 +153,13 @@ def replace_readme_md(content: str, version: Version, tag_name: str) -> str:
     )
 
 
-def update_version_in_files(version: Version, tag_name: str) -> tuple[str, ...]:
+def update_version_in_files(
+    version: Version, tag_name: str, is_stable: bool
+) -> tuple[str, ...]:
     pyproject = Path("pyproject.toml")
     pyproject.write_text(replace_pyproject_toml(pyproject.read_text(), version))
+    if not is_stable:
+        return ("pyproject.toml",)
     readme = Path("README.md")
     readme.write_text(replace_readme_md(readme.read_text(), version, tag_name))
     return ("pyproject.toml", "README.md")
