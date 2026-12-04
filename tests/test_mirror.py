@@ -16,7 +16,7 @@ class MirrorTest(unittest.TestCase):
 
     def test_readme_rev_uses_tag_name(self):
         content = (
-            "Mirrored nagi [`v0.1.0-alpha.1`](x).\n"
+            "Mirrored nagi SQL [`v0.1.0-alpha.1`](x).\n"
             "  rev: v0.1.0-alpha.1\n"
             'rev = "v0.1.0-alpha.1"\n'
         )

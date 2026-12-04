@@ -20,7 +20,7 @@ PYPI_RELEASE_URL_BASE = "https://pypi.org/project/nagi-sql"
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "version", help="nagi version tag to mirror, for example v0.1.0-alpha.1"
+        "version", help="nagi SQL version tag to mirror, for example v0.1.0-alpha.1"
     )
     args = parser.parse_args()
 
@@ -54,7 +54,7 @@ def main():
 
         subprocess.run(["git", "add", *paths], check=True)
         if has_staged_changes():
-            subprocess.run(["git", "commit", "-m", f"Nagi {tag_name}"], check=True)
+            subprocess.run(["git", "commit", "-m", f"nagi SQL {tag_name}"], check=True)
         else:
             print("Version files are already up to date.")
 
@@ -138,8 +138,10 @@ def replace_readme_md(content: str, version: Version, tag_name: str) -> str:
     content = re.sub(r"rev: v\S+", f"rev: {tag_name}", content)
     content = re.sub(r'rev = "v[^"]+"', f'rev = "{tag_name}"', content)
     return re.sub(
-        r"Mirrored nagi .+",
-        lambda _: f"Mirrored nagi [`{tag_name}`]({PYPI_RELEASE_URL_BASE}/{version}/).",
+        r"Mirrored nagi SQL .+",
+        lambda _: (
+            f"Mirrored nagi SQL [`{tag_name}`]({PYPI_RELEASE_URL_BASE}/{version}/)."
+        ),
         content,
     )
 
