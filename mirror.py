@@ -79,11 +79,13 @@ def main():
         "--title",
         tag_name,
         "--notes",
+        # The notes only point at the matching nagi SQL release; the changes are described there.
         (
-            f"This nagi-pre-commit release matches "
-            f"[nagi SQL {tag_name}]({NAGI_RELEASE_URL_BASE}/{tag_name})."
+            f"This release is synchronized with "
+            f"[nagi SQL {tag_name}]({NAGI_RELEASE_URL_BASE}/{tag_name}). "
+            f"It pins nagi-sql=={version} from PyPI. "
+            f"See the nagi SQL release notes for the changes."
         ),
-        "--generate-notes",
         "--verify-tag",
         latest_option,
     ]
