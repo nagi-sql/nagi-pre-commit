@@ -5,7 +5,7 @@ A [pre-commit](https://pre-commit.com/) hook for [nagi SQL](https://github.com/n
 Distributed as a standalone repository to enable installing nagi SQL via prebuilt wheels from
 [PyPI](https://pypi.org/project/nagi-sql/).
 
-Mirrored nagi SQL [`v0.1.0-alpha.1`](https://pypi.org/project/nagi-sql/0.1.0a1/).
+Mirrored nagi SQL [`v0.1.0`](https://pypi.org/project/nagi-sql/0.1.0/).
 
 ### Installation
 
@@ -14,7 +14,7 @@ To run `nagi format`, add the following to your `.pre-commit-config.yaml`:
 ```yaml
 repos:
 - repo: https://github.com/nagi-sql/nagi-pre-commit
-  rev: v0.1.0-alpha.1
+  rev: v0.1.0
   hooks:
     - id: nagi-format
 ```
@@ -24,7 +24,7 @@ To run `nagi lint`, add the following instead:
 ```yaml
 repos:
 - repo: https://github.com/nagi-sql/nagi-pre-commit
-  rev: v0.1.0-alpha.1
+  rev: v0.1.0
   hooks:
     - id: nagi-lint
 ```
@@ -34,7 +34,7 @@ Extra CLI flags can be passed with `args`, for example `--error-on-warnings`:
 ```yaml
 repos:
 - repo: https://github.com/nagi-sql/nagi-pre-commit
-  rev: v0.1.0-alpha.1
+  rev: v0.1.0
   hooks:
     - id: nagi-format
     - id: nagi-lint
@@ -45,7 +45,7 @@ To use it with [prek](https://github.com/j178/prek), add this to your `prek.toml
 ```toml
 [[repos]]
 repo = "https://github.com/nagi-sql/nagi-pre-commit"
-rev = "v0.1.0-alpha.1"
+rev = "v0.1.0"
 hooks = [
   { id = "nagi-format" },
   { id = "nagi-lint" },
