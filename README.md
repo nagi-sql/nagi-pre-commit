@@ -1,6 +1,6 @@
 # nagi-pre-commit
 
-A [pre-commit](https://pre-commit.com/) hook for [nagi SQL](https://github.com/nagi-sql).
+A [pre-commit](https://pre-commit.com/) hook for [nagi SQL](https://github.com/nagi-sql/nagi-sql).
 
 Distributed as a standalone repository to enable installing nagi SQL via prebuilt wheels from
 [PyPI](https://pypi.org/project/nagi-sql/).
