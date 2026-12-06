@@ -2,5 +2,5 @@
 name = "nagi-pre-commit"
 version = "0.0.0"
 dependencies = [
-    "nagi-sql==0.1.0",
+    "nagi-sql==0.1.1",
 ]
