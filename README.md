@@ -51,3 +51,9 @@ hooks = [
   { id = "nagi-lint" },
 ]
 ```
+
+## License
+
+[nagi SQL Commercial License](https://raw.githubusercontent.com/nagi-sql/nagi-sql/refs/heads/main/LICENSE)
+
+These hooks are released under the [MIT License](LICENSE).
